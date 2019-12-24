@@ -1,4 +1,4 @@
-# Welcome to the Reinforcement-Learning-for-Bioprocesses wiki!
+# Offline Temporal Credit Assignment
 
 The project explores the efficacy of different reinforcement learning algorithms for the purpose of continuous, single-input-multiple-output (SIMO) bioprocess optimisation or control, as simplified under discrete time and table look up. The dynamic system is defined as follows:
 
