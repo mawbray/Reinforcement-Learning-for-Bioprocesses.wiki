@@ -1,0 +1,26 @@
+# Welcome to the Reinforcement-Learning-for-Bioprocesses wiki!
+
+The project explores the efficacy of different reinforcement learning algorithms for the purpose of continuous, single-input-multiple-output (SIMO) bioprocess optimisation or control, as simplified under discrete time and table look up. The dynamic system is defined as follows:
+
+![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/CodeCogsEqn%20(4).gif)
+
+Where the state of the system, _**S**_ is distributed as biomass, _**X**_ and nitrate, _**N**_ concentration and nitrate inflow describes the range of controls available to the agent.
+
+The objective function of the agent is a waste minimisation function and therefore, rewards can only be allocated at the end of each run. As a result, all updates are completed offline. 
+
+The reward allocated to action at time _**t**_ was assigned following 4 policies:
+
+![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/CodeCogsEqn%20(7).gif)
+
+(_**T**_ is the terminal time). Here, the project considers SARSA (1), Q Learning (2) and Monte Carlo Learning (3). The training curves for each are displayed below:
+### Time and Quality Based Allocation
+##### 1)
+![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/SARSA.png)
+
+##### 2)
+![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/QLearning.png)
+##### 3)
+![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/MonteCarlo.png)
+
+SARSA and Q Learning suffer because the time and quality based rule causes destabilisation of the state-action value function. Monte Carlo Learning outperforms the other two algorithms because it applies a variable learning rate and updates on the basis of experienced return, helping to stabilise the agents estimation of the state-action value function. The update equates the expected return of a state-action pair to the mean observed return . As such, temporal credit assignment approaches should avoid discounting with respect to time and allocate reward on the basis of action quality (e.g. the variational derivative). 
+
