@@ -23,7 +23,7 @@ The reward allocated to action at time _**t**_ was assigned following 4 policies
 ##### 3)
 ![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/Accumulated_reward_time_allocationMC.png)
 
-Clearly, SARSA does the worst of all three algorithms, but generally none do particularly well. 
+Clearly, SARSA does the worst of all three algorithms, but none learn particularly well. 
 
 ### Time and Quality Based Allocation
 ##### 1)
@@ -34,5 +34,5 @@ Clearly, SARSA does the worst of all three algorithms, but generally none do par
 ##### 3)
 ![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/MonteCarlo.png)
 
-SARSA and Q Learning suffer because the time and quality based rule causes destabilisation of the state-action value function. Monte Carlo Learning outperforms the other two algorithms because it applies a variable learning rate and updates on the basis of experienced return, helping to stabilise the agents estimation of the state-action value function. The update equates the expected return of a state-action pair to the mean observed return . As such, temporal credit assignment approaches should avoid discounting with respect to time and allocate reward on the basis of action quality (e.g. the variational derivative). 
+SARSA and Q Learning suffer because the time and quality based rule causes destabilisation of the state-action value function. Monte Carlo Learning outperforms the other two algorithms because it applies a variable learning rate and updates on the basis of experienced return, helping to stabilise the agent's estimation of the state-action value function. The update equates the expected return of a state-action pair to the mean observed return . As such, temporal credit assignment approaches should avoid discounting with respect to time as this approach does not provide consistent reward allocation on the basis of some objective function i.e. state-action pairs may be experienced in a 'good' run, as well as a 'bad' run. Inclusion of the variational derivative in reward allocation provides stabilisation in training (the variance in reward achieved reduces).
 
