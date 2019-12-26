@@ -1,6 +1,6 @@
 # Offline Temporal Credit Assignment
 
-The project explores the efficacy of different reinforcement learning algorithms for the purpose of continuous, single-input-multiple-output (SIMO) bioprocess optimisation or control, as simplified under discrete time and table look up. The dynamic system is defined as follows:
+The project explores the efficacy of different reinforcement learning algorithms for the purpose of continuous, single-input-multiple-output (SIMO) bioprocess optimisation or control, as simplified under discrete time and table look up. All algorithms and studies use the same _e_-greedy policy of exploration in training. The dynamic system is defined as follows:
 
 ![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/CodeCogsEqn%20(4).gif)
 
@@ -10,9 +10,21 @@ The objective function of the agent is a waste minimisation function and therefo
 
 The reward allocated to action at time _**t**_ was assigned following 4 policies:
 
-![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/CodeCogsEqn%20(7).gif)
+![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/CodeCogsEqn%20(8).gif)
 
 (_**T**_ is the terminal time). Here, the project considers SARSA (1), Q Learning (2) and Monte Carlo Learning (3). The training curves for each are displayed below:
+### Time Based Allocation
+##### 1)
+![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/Accumulated_reward_time_allocationSARSA.png)
+
+##### 2)
+![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/Accumulated_reward_time_allocationQL.png)
+
+##### 3)
+![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/Accumulated_reward_time_allocationMC.png)
+
+Clearly, SARSA does the worst of all three algorithms, but generally none do particularly well. 
+
 ### Time and Quality Based Allocation
 ##### 1)
 ![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/SARSA.png)
