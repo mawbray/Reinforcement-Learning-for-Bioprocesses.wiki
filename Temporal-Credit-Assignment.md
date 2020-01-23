@@ -1,4 +1,4 @@
-# Offline Temporal Credit Assignment
+# Offline and Online Temporal Credit Assignment
 
 The project explores the efficacy of different reinforcement learning algorithms for the purpose of continuous, single-input-multiple-output (SIMO) bioprocess optimisation or control, as simplified under discrete time and table look up. All algorithms and studies use the same _e_-greedy policy of exploration in training. The dynamic system is defined as follows:
 
@@ -39,12 +39,12 @@ Again allocation is made offline at the end of each run. Essentially, offline al
 SARSA and Q Learning suffer because the time and quality based rule causes destabilisation of the state-action value function. Monte Carlo Learning outperforms the other two algorithms because it applies a variable learning rate and updates on the basis of experienced return, helping to stabilise the agent's estimation of the state-action value function. This update equates the expected return of a state-action pair to the mean observed return. As such, temporal credit assignment approaches should avoid discounting with respect to time as this approach does not provide consistent reward allocation on the basis of some objective function i.e. state-action pairs may be experienced in a 'good' run, as well as a 'bad' run. Inclusion of the variational derivative in reward allocation provides stabilisation in training (the variance in reward achieved reduces). Readers should note the similarity here between Monte Carlo Learning and Distributional Q Learning. Monte Carlo Learning in this case essentially learns the mean of a distribution of rewards. It is felt that Distributional Q Learning would enable the agent to learn within a stochastic environment under this credit assignment policy, although of course this is done offline (so not really QL). 
 
 ### Quality Based Allocation
-As the reward allocation is no longer dependent upon satisfaction of some objective function, reward may be allocated online in the case of Sarsa (1) and Q Learning (2). This should better demonstrate the true utility of the algorithms.
+As the reward allocation is no longer dependent upon satisfaction of some objective function, reward may be allocated online in the case of SARSA (1) and Q Learning (2). This should better demonstrate the true utility of the algorithms.
 #### (1)
-![]()
+![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/Accumulated_reward_SARSAOnline_QualityBasedpDisc.png)
 
 #### (2) 
-![](
+![](https://github.com/mawbray/Reinforcement-Learning-for-Bioprocesses/blob/master/Accumulated_reward_QLearnerOnline_QualityBasedpDisc.png)
  
 
 
